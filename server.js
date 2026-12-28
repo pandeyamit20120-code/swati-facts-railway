@@ -47,7 +47,7 @@ async function refresh() {
   cache.updatedAt = new Date().toISOString();
   cache.error = results.every(r => r.status === "rejected") ? "All news feeds are temporarily unavailable" : null;
 }
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(__dirname));
 app.get("/api/news", async (_req,res) => {
   if (!cache.updatedAt || Date.now() - new Date(cache.updatedAt).getTime() > 10*60*1000) {
     try { await refresh(); } catch(e) { cache.error = "Feed refresh failed"; }
