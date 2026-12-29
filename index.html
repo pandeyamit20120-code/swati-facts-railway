@@ -46,4 +46,137 @@ function render(){let q=$("q").value.toLowerCase(),c=$("cat").value;let rows=all
 async function loadNews(){ $("status").textContent="न्यूज़ फीड अपडेट की जा रही है...";try{let r=await fetch("/api/news");if(!r.ok)throw Error("API error");let data=await r.json();allNews=data.items||[];$("status").textContent=`${allNews.length} रेलवे खबरें • आखिरी अपडेट: ${dateFmt(data.updatedAt)}`;render()}catch(e){$("status").textContent="न्यूज़ सर्वर से कनेक्शन नहीं हुआ। सर्वर चालू करके दोबारा कोशिश करें।";$("news").innerHTML='<div class="empty">लाइव खबरें दिखाने के लिए वेबसाइट का बैकएंड सर्वर चालू होना जरूरी है।</div>'}}
 function showVideo(){let u=$("yt").value.trim(),id="";try{let x=new URL(u);if(x.hostname.includes("youtu.be"))id=x.pathname.slice(1);else id=x.searchParams.get("v")||x.pathname.split("/").pop();}catch(e){}if(!id){alert("सही YouTube वीडियो लिंक डालें।");return}$("videoArea").innerHTML=`<iframe class="video" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="SWATI FACTS YouTube video" allowfullscreen></iframe>`}
 $("year").textContent=new Date().getFullYear();loadNews();setInterval(loadNews,5*60*1000);
+</script><!-- SWATI FACTS News Popup Modal -->
+<style>
+  .sf-modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .sf-modal-bg.open {
+    display: flex;
+  }
+  .sf-modal-box {
+    background: #ffffff;
+    color: #17212b;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    animation: sfPop 0.2s ease-out;
+  }
+  @keyframes sfPop {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .sf-modal-head {
+    background: #c2410c;
+    color: #ffffff;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  .sf-modal-close {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .sf-modal-body {
+    padding: 20px;
+  }
+  .sf-modal-meta {
+    font-size: 12px;
+    color: #657587;
+    margin-bottom: 10px;
+  }
+  .sf-modal-title {
+    margin: 0 0 12px;
+    font-size: 20px;
+    line-height: 1.4;
+    color: #0052B4;
+  }
+  .sf-modal-desc {
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1e293b;
+  }
+  .sf-modal-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sf-btn-read {
+    background: #E6202A;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .sf-btn-close {
+    background: #f1f5f9;
+    color: #17212b;
+    border: 1px solid #cbd5e1;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+</style>
+
+<div id="sfModal" class="sf-modal-bg" onclick="if(event.target===this)sfCloseModal()">
+  <div class="sf-modal-box">
+    <div class="sf-modal-head">
+      <span><span style="background:#fff;color:#0052B4;padding:2px 6px;border-radius:4px;margin-right:6px;">SWATI FACTS</span> रेलवे न्यूज़</span>
+      <button class="sf-modal-close" onclick="sfCloseModal()" aria-label="बंद करें">&times;</button>
+    </div>
+    <div class="sf-modal-body">
+      <div id="sfMeta" class="sf-modal-meta"></div>
+      <h3 id="sfTitle" class="sf-modal-title"></h3>
+      <p id="sfDesc" class="sf-modal-desc"></p>
+      <div class="sf-modal-actions">
+        <a id="sfLink" class="sf-btn-read" href="#" target="_blank" rel="noopener noreferrer">पूरा लेख मूल वेबसाइट पर पढ़ें ↗</a>
+        <button class="sf-btn-close" onclick="sfCloseModal()">बंद करें</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function sfCloseModal() {
+    document.getElementById("sfModal").classList.remove("open");
+  }
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest("#news a");
+    if (!link) return;
+    e.preventDefault();
+    const url = link.getAttribute("href");
+    const item = (typeof allNews !== "undefined" ? allNews.find(n => n.url === url) : null);
+    const card = link.closest("article, .card, div");
+    const title = item ? item.title : (card && card.querySelector("h3") ? card.querySelector("h3").textContent : link.textContent);
+    const desc = item && item.description ? item.description : "इस खबर का संक्षिप्त विवरण उपलब्ध नहीं है। पूरी जानकारी के लिए नीचे दिए गए बटन पर क्लिक करें।";
+    const meta = item ? [item.source, typeof dateFmt === "function" ? dateFmt(item.publishedAt) : ""].filter(Boolean).join(" • ") : "";
+    document.getElementById("sfTitle").textContent = title;
+    document.getElementById("sfDesc").textContent = desc;
+    document.getElementById("sfMeta").textContent = meta;
+    document.getElementById("sfLink").href = url;
+    document.getElementById("sfModal").classList.add("open");
+  });
 </script></body></html>
