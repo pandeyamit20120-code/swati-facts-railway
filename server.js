@@ -8,6 +8,8 @@ const PORT = process.env.PORT || 3000;
 
 // PIB Press Releases RSS (Government of India). We only keep items matching railway keywords.
 const FEEDS = [
+  { name: "Google News (Hindi)", url: "https://news.google.com/rss/search?q=Indian+Railways+OR+Vande+Bharat&hl=hi&gl=IN&ceid=IN:hi" },
+  { name: "Google News (EN)", url: "https://news.google.com/rss/search?q=Indian+Railways+OR+Vande+Bharat&hl=en-IN&gl=IN&ceid=IN:en" },
   { name: "PIB", url: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1" },
   { name: "PIB Hindi", url: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=9&Regid=1" }
 ];
