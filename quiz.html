@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWATI FACTS — रेलवे क्विज़ व GK</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, 'Noto Sans Devanagari', sans-serif; }
+    body { margin: 0; background: #f8fafc; color: #17212b; }
+    header { background: #ffffff; padding: 14px 20px; border-bottom: 1px solid #e2e8f0; text-align: center; }
+    .brand { font-size: 24px; font-weight: 900; letter-spacing: 0.5px; }
+    .nav { background: #c2410c; color: #fff; text-align: center; padding: 10px; font-size: 14px; font-weight: bold; }
+    .container { max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #ffffff; border-radius: 14px; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+    .top-bar { display: flex; justify-content: space-between; font-size: 13px; color: #64748b; margin-bottom: 12px; font-weight: bold; }
+    .progress-wrap { background: #ffedd5; height: 8px; border-radius: 99px; overflow: hidden; margin-bottom: 20px; }
+    .progress-bar { background: #c2410c; height: 100%; width: 0%; transition: width 0.3s ease; }
+    h2 { margin: 0 0 18px; font-size: 19px; line-height: 1.5; color: #0f172a; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 12px 16px; border: 2px solid #cbd5e1; border-radius: 10px;
+      background: #fff; font-size: 15px; cursor: pointer; transition: all 0.2s; color: #1e293b; font-weight: 500;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: #0052B4; background: #eff6ff; }
+    .opt-btn.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; font-weight: bold; }
+    .opt-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .explain { margin-top: 14px; padding: 12px; border-radius: 8px; background: #fff7ed; border-left: 4px solid #c2410c; font-size: 14px; line-height: 1.5; display: none; }
+    .btn-main {
+      margin-top: 18px; width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: #0052B4; color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; display: none;
+    }
+    .btn-red { background: #E6202A; display: inline-block; width: auto; padding: 10px 20px; text-decoration: none; margin: 6px; }
+    .result { text-align: center; display: none; }
+    .score-circle {
+      width: 110px; height: 110px; border-radius: 50%; background: #ffedd5; border: 5px solid #c2410c;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+      font-size: 28px; font-weight: 900; color: #c2410c;
+    }
+    footer { text-align: center; font-size: 12px; color: #64748b; padding: 20px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span style="color:#0052B4">SWATI</span> <span style="color:#E6202A">FACTS</span></div>
+</header>
+<div class="nav">रेलवे क्विज़ व GK पोर्टल — डेली चैलेंज</div>
+
+<div class="container">
+  <div class="card" id="quizBox">
+    <div class="top-bar">
+      <span id="qCount">सवाल 1 / 5</span>
+      <span id="scoreText">स्कोर: 0</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="pBar"></div></div>
+    <h2 id="question">लोड हो रहा है...</h2>
+    <div class="options" id="options"></div>
+    <div class="explain" id="explain"></div>
+    <button class="btn-main" id="nextBtn" onclick="nextQuestion()">अगला सवाल →</button>
+  </div>
+
+  <div class="card result" id="resultBox">
+    <h2>क्विज़ पूरा हुआ! 🎉</h2>
+    <div class="score-circle" id="finalScore">0/5</div>
+    <p id="resultMsg" style="font-size:15px; color:#334155; margin-bottom:18px;"></p>
+    <button class="btn-main" style="display:inline-block; width:auto; padding:10px 20px;" onclick="restartQuiz()">फिर से खेलें</button>
+    <button class="btn-main btn-red" onclick="shareScore()">स्कोर शेयर करें</button>
+  </div>
+</div>
+
+<footer>© 2026 SWATI FACTS • Indian Railways GK & Quiz</footer>
+
+<script>
+  const questions = [
+    {
+      q: "भारतीय रेलवे की स्वदेशी टक्कर-रोधी सुरक्षा प्रणाली (Anti-Collision System) का नाम क्या है?",
+      opts: ["तेजस", "कवच (Kavach)", "रक्षक", "अमृत"],
+      ans: 1,
+      exp: "कवच भारतीय रेलवे की स्वदेशी Automatic Train Protection (ATP) प्रणाली है, जो आमने-सामने की टक्कर और सिग्नल पार करने से रोकने में मदद करती है।"
+    },
+    {
+      q: "भारत की पहली सेमी-हाई स्पीड ट्रेन 'वंदे भारत एक्सप्रेस' पहले किस नाम से जानी जाती थी?",
+      opts: ["Train 18", "Train 20", "Tejas 18", "Gati 200"],
+      ans: 0,
+      exp: "वंदे भारत एक्सप्रेस को 2018 में तैयार होने के कारण 'Train 18' नाम दिया गया था।"
+    },
+    {
+      q: "विश्व का सबसे ऊँचा रेलवे पुल 'चेनाब ब्रिज' किस राज्य/केंद्र शासित प्रदेश में स्थित है?",
+      opts: ["हिमाचल प्रदेश", "उत्तराखंड", "जम्मू और कश्मीर", "सिक्किम"],
+      ans: 2,
+      exp: "चेनाब रेलवे ब्रिज जम्मू और कश्मीर के रियासी ज़िले में स्थित है और नदी तल से 359 मीटर ऊँचा है।"
+    },
+    {
+      q: "भारत की पहली बुलेट ट्रेन परियोजना किन दो शहरों के बीच बन रही है?",
+      opts: ["दिल्ली – वाराणसी", "मुंबई – अहमदाबाद", "चेन्नई – बेंगलुरु", "हावड़ा – पटना"],
+      ans: 1,
+      exp: "भारत की पहली हाई-स्पीड रेल (बुलेट ट्रेन) परियोजना मुंबई और अहमदाबाद के बीच 508 किमी के रूट पर बनाई जा रही है।"
+    },
+    {
+      q: "रेलवे में उपयोग होने वाले 'LHB' कोच का पूरा नाम क्या है?",
+      opts: ["Long Heavy Bogie", "Linke Hofmann Busch", "Light Hybrid Bogie", "Local High Brake"],
+      ans: 1,
+      exp: "LHB का पूरा नाम 'Linke Hofmann Busch' है। ये कोच पुराने ICF कोचों की तुलना में ज़्यादा हल्के, तेज़ और सुरक्षित (anti-climbing तकनीक) होते हैं।"
+    }
+  ];
+
+  let idx = 0, score = 0;
+
+  function loadQ() {
+    const item = questions[idx];
+    document.getElementById("qCount").textContent = `सवाल ${idx + 1} / ${questions.length}`;
+    document.getElementById("scoreText").textContent = `स्कोर: ${score}`;
+    document.getElementById("pBar").style.width = `${((idx) / questions.length) * 100}%`;
+    document.getElementById("question").textContent = item.q;
+    document.getElementById("explain").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+
+    const optDiv = document.getElementById("options");
+    optDiv.innerHTML = "";
+    item.opts.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.textContent = opt;
+      btn.onclick = () => checkAnswer(i, btn);
+      optDiv.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selected, btn) {
+    const item = questions[idx];
+    const allBtns = document.querySelectorAll(".opt-btn");
+    allBtns.forEach(b => b.disabled = true);
+
+    if (selected === item.ans) {
+      btn.classList.add("correct");
+      score++;
+    } else {
+      btn.classList.add("wrong");
+      allBtns[item.ans].classList.add("correct");
+    }
+
+    document.getElementById("scoreText").textContent = `स्कोर: ${score}`;
+    const exp = document.getElementById("explain");
+    exp.innerHTML = `<b>व्याख्या:</b> ${item.exp}`;
+    exp.style.display = "block";
+    document.getElementById("nextBtn").style.display = "block";
+  }
+
+  function nextQuestion() {
+    idx++;
+    if (idx < questions.length) {
+      loadQ();
+    } else {
+      document.getElementById("quizBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      document.getElementById("finalScore").textContent = `${score}/${questions.length}`;
+      const msg = score === 5 ? "शानदार! आप असली रेलवे एक्सपर्ट हैं!" :
+                  score >= 3 ? "बहुत बढ़िया! आपकी रेलवे GK अच्छी है।" :
+                  "अच्छी कोशिश! फिर से खेलकर अपना स्कोर बढ़ाएं।";
+      document.getElementById("resultMsg").textContent = msg;
+    }
+  }
+
+  function restartQuiz() {
+    idx = 0; score = 0;
+    document.getElementById("resultBox").style.display = "none";
+    document.getElementById("quizBox").style.display = "block";
+    loadQ();
+  }
+
+  function shareScore() {
+    const text = `मैंने SWATI FACTS रेलवे क्विज़ में ${score}/${questions.length} स्कोर किया! क्या आप मुझसे बेहतर कर सकते हैं?`;
+    if (navigator.share) {
+      navigator.share({ title: "SWATI FACTS Railway Quiz", text, url: window.location.href });
+    } else {
+      navigator.clipboard.writeText(text + " " + window.location.href);
+      alert("स्कोर कॉपी हो गया है! अब आप इसे YouTube कमेंट या WhatsApp पर पेस्ट कर सकते हैं।");
+    }
+  }
+
+  loadQ();
+</script>
+</body>
+</html>
